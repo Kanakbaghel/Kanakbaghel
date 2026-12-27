@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Hey+%F0%9F%91%8B+I'm+Kanak+Baghel...;Data+Analyst+%7C+Finance+meets+Data+%F0%9F%93%8A;Power+BI+%E2%80%A2+SQL+%E2%80%A2+Python+%E2%80%A2+EDA;Always+learning+new+things+...!)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Hey+%F0%9F%91%8B+I'm+Kanak+Baghel...;Data+Analyst+%7C+Finance+meets+Data+%F0%9F%93%8A;Power+BI+%E2%80%A2+SQL+%E2%80%A2+Python+%E2%80%A2+EDA;Machine+Learning+%E2%80%A2+NLP+%E2%80%A2+AI+Agents;Always+learning+new+things+...!)](https://git.io/typing-svg)
 
 <img src="https://img.shields.io/badge/status-open_to_work-brightgreen?style=for-the-badge" alt="Open to Work">
 <img src="https://img.shields.io/badge/Focus-Data%20Analytics-blue?style=for-the-badge&logo=databricks&logoColor=white">
@@ -18,14 +18,17 @@
 
 ## 📖 About Me
 
-Hey there! 👋 I'm **Kanak Baghel**, a Data Analyst with a unique edge — I combine **Financial Investment Analysis (BBA, FIA)** with hands-on data skills from my **Post Graduate Certification in Data Science & Business Analytics with GenAI from IIT Guwahati (Emeritus)** 
+Hey there! 👋 I'm **Kanak Baghel**, a Data Analyst with a unique edge — I combine **Financial Investment Analysis (BBA, FIA)** with hands-on data skills from my **Post Graduate Certification in Data Science & Business Analytics with GenAI from IIT Guwahati (Emeritus)**, scoring **99.29%**.
 
-I specialize in turning raw business data into clear, actionable insights — with a strong edge in **FinTech and business analytics** where finance intuition meets data skills.
+I work across the full data workflow: analysis, dashboards, ML models and deployed apps, with a strong interest in **FinTech and business analytics**.
 
-- 💼 Interned at **TechNest** (11 end-to-end projects) & **Forggith Pharmaceuticals**
-- 📊 Strongest in **Power BI, SQL, and Python EDA**
-- 💡 Finance domain knowledge = my real differentiator
-- 🌐 Portfolio: [My Portfolio](http://www.artfolio.tech/kanak)
+- 💼 Interned at **TechNest** (11 end-to-end projects); built a sales dashboard for **Forggith Pharmaceuticals** (Foresight BI)
+- 📊 **Analytics:** Power BI, SQL, Python EDA, churn, risk and market basket analysis
+- 🤖 **ML & AI:** forecasting, NLP, deep learning, audio event detection and AI agents
+- 🚀 **Deployment:** Streamlit and Flask apps
+- 🎯 Next goal: **Data Scientist**
+- 🎥 YouTube: [Data with Kanak](https://www.youtube.com/@datawithkanak)
+- 🌐 Portfolio: [My Portfolio](https://kanak.itsfolio.tech)
 
 <br clear="right"/>
 
@@ -34,23 +37,65 @@ I specialize in turning raw business data into clear, actionable insights — wi
 ## 🛠️ Skills & Technologies
 
 <div align="center">
+  <img src="./assets/skills-mountain.svg" width="100%" alt="Skills: Python, SQL, Power BI, Tableau, machine learning, deep learning, NLP, AI agents and apps"/>
+</div>
 
+<details>
+<summary><b>🧗 Click to view skills as badges</b></summary>
+<br>
+
+<div align="center">
+
+**Languages & Databases**<br>
 <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-<img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
-<img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black"/>
-<img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white"/>
+<img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white"/>
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
+<img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white"/>
+<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
+
+**BI & Visualization**<br>
+<img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=white"/>
+<img src="https://img.shields.io/badge/DAX-F2C811?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Tableau-E97627?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white"/>
+<img src="https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge"/>
+
+**Machine Learning & Forecasting**<br>
 <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
 <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white"/>
-<img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white"/>
-<img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
+<img src="https://img.shields.io/badge/XGBoost-1A5276?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/LightGBM-2E8B57?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Statsmodels-4051B5?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Prophet-0467DF?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/MLxtend-6C3483?style=for-the-badge"/>
+
+**Deep Learning, NLP & Audio**<br>
+<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white"/>
+<img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white"/>
+<img src="https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white"/>
+<img src="https://img.shields.io/badge/Transformers-B8860B?style=for-the-badge&logo=huggingface&logoColor=white"/>
+<img src="https://img.shields.io/badge/NLTK-154F5B?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/spaCy-09A3D5?style=for-the-badge&logo=spacy&logoColor=white"/>
+<img src="https://img.shields.io/badge/Librosa-8E44AD?style=for-the-badge"/>
+
+**AI Agents, Apps & Tools**<br>
+<img src="https://img.shields.io/badge/Strands%20Agents-232F3E?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Dialogflow%20CX-FF9800?style=for-the-badge&logo=dialogflow&logoColor=white"/>
+<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
 <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white"/>
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
 <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
 <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
 <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white"/>
-<img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white"/>
+<img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge"/>
 
 </div>
+
+</details>
 
 ---
 
@@ -60,10 +105,11 @@ I specialize in turning raw business data into clear, actionable insights — wi
 
 | Project | Description | Tech Stack |
 |---------|-------------|------------|
-| [**Emeritus Graded Projects**](https://github.com/Kanakbaghel/Emeritus-Graded-Projects) | Academic projects from IIT Guwahati program — ML models, EDA, and Power BI dashboards | Python, Power BI, MySQL |
-| [**TechNest Internship**](https://github.com/Kanakbaghel/TechNest-Internship) | 11 end-to-end projects: ETL pipelines, NLP, and ML deployments | Python, Flask, NLP |
-| [**Foresight Power BI Internship**](https://github.com/Kanakbaghel/Foresight-PowerBI-Internship) | Interactive sales intelligence dashboard with complex DAX measures | Power BI, DAX |
-| [**The Data Science Journey**](https://github.com/Kanakbaghel/The_Data_Science_Journey) | Structured learning repository covering SQL, Python, EDA, and ML | Python, SQL, ML |
+| [**Sanyam**](https://github.com/Kanakbaghel/sanyam-app) | App to reduce screen addiction with verified tasks, daily quiz rounds and Hindi/English support | Firebase, Firestore |
+| [**Noise Event Detection**](https://github.com/Kanakbaghel/Vaani-Noise_Event_Detection) | IndoML 2026 Datathon, team lead: detects noise events in Indic speech | PyTorch, Librosa, CRNN |
+| [**Invoice Chaser**](https://github.com/Kanakbaghel/invoice-chaser) · [Live](https://invoice-chaser-1.onrender.com) | AI agent that chases unpaid invoices (AWS hackathon team project) | Strands Agents, Bedrock, Flask |
+| [**IsoTherm**](https://github.com/Digvijay010606/IsoTherm) · [Live](https://iso-therm.vercel.app) | Heat-risk map of 9,900+ zones in Houston (team project) | FortyGuard API |
+| [**FoodMatrix**](https://github.com/Kanakbaghel/FoodMatrix_Datathon) | Cereal trade dependency across countries, 2005–2024 | XGBoost, Plotly |
 
 </div>
 
@@ -72,7 +118,7 @@ I specialize in turning raw business data into clear, actionable insights — wi
 ## 📊 GitHub Stats
 
 <div align="center">
- <img src="./profile/streak.svg" alt="GitHub Streak"/>
+ <img src="https://streak-stats.demolab.com?user=Kanakbaghel&theme=chartreuse-dark" alt="GitHub Streak"/>
 <img src="./profile/activity.svg" alt="Activity Graph"/>
 <p align="center">
   <img src="./profile-summary-card-output/chartreuse_dark/0-profile-details.svg" alt="Profile Details" />
@@ -83,6 +129,8 @@ I specialize in turning raw business data into clear, actionable insights — wi
   <img src="./profile-summary-card-output/chartreuse_dark/3-stats.svg" alt="Stats" />
   <img src="./profile-summary-card-output/chartreuse_dark/4-productive-time.svg" alt="Productive Time" />
 </p>
+
+</div>
 
 ---
 
@@ -101,15 +149,18 @@ I specialize in turning raw business data into clear, actionable insights — wi
 <a href="https://www.linkedin.com/in/kanakbaghel">
   <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
 </a>
-<a href="https://www.artfolio.tech/kanak">
+<a href="https://kanak.itsfolio.tech">
   <img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white"/>
+</a>
+<a href="https://www.youtube.com/@datawithkanak">
+  <img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/>
 </a>
 <a href="mailto:kanak.bgl704@gmail.com">
   <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>
 </a>
 <a href="https://github.com/Kanakbaghel">
   <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
-
+</a>
 
 </div>
 
