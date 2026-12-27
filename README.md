@@ -14,7 +14,7 @@
 
 ---
 
-<img align="right" src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="320"/>
+<div align="center"><img src="./assets/mascot.svg" width="600" alt="Hi, I'm Kanak"/></div>
 
 ## 📖 About Me
 
