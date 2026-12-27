@@ -13,8 +13,7 @@
 </div>
 
 ---
-
-<div align="center"><img src="./assets/mascot.svg" width="600" alt="Hi, I'm Kanak"/></div>
+<div align="center"><a href="https://kanakbaghel.github.io/face-fun/"><img src="./assets/mascot.svg" width="600" alt="Hi, I'm Kanak"/></a></div>
 
 ## 📖 About Me
 
