@@ -2,9 +2,11 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=Kanak%20Baghel&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Data%20Analyst%20%7C%20Finance%20%2B%20Data%20%7C%20Power%20BI%20%7C%20SQL%20%7C%20Python&descAlignY=55&descSize=16"/>
 </div>
 
+<div align="center"><a href="https://kanakbaghel.github.io/face-fun/"><img src="./assets/mascot.svg" width="600" alt="Hi, I'm Kanak"/></a><br><sub>👆 Click me, my eyes follow your cursor</sub></div>
+
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Hey+%F0%9F%91%8B+I'm+Kanak+Baghel...;Data+Analyst+%7C+Finance+meets+Data+%F0%9F%93%8A;Power+BI+%E2%80%A2+SQL+%E2%80%A2+Python+%E2%80%A2+EDA;Machine+Learning+%E2%80%A2+NLP+%E2%80%A2+AI+Agents;Always+learning+new+things+...!)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Data+Analyst+%7C+Finance+meets+Data+%F0%9F%93%8A;Power+BI+%E2%80%A2+SQL+%E2%80%A2+Python+%E2%80%A2+EDA;Machine+Learning+%E2%80%A2+NLP+%E2%80%A2+AI+Agents;Always+learning+new+things+...!)](https://git.io/typing-svg)
 
 <img src="https://img.shields.io/badge/status-open_to_work-brightgreen?style=for-the-badge" alt="Open to Work">
 <img src="https://img.shields.io/badge/Focus-Data%20Analytics-blue?style=for-the-badge&logo=databricks&logoColor=white">
@@ -13,11 +15,10 @@
 </div>
 
 ---
-<div align="center"><a href="https://kanakbaghel.github.io/face-fun/"><img src="./assets/mascot.svg" width="600" alt="Hi, I'm Kanak"/></a></div>
 
 ## 📖 About Me
 
-Hey there! 👋 I'm **Kanak Baghel**, a Data Analyst with a unique edge — I combine **Financial Investment Analysis (BBA, FIA)** with hands-on data skills from my **Post Graduate Certification in Data Science & Business Analytics with GenAI from IIT Guwahati (Emeritus)**, scoring **99.29%**.
+My edge as a Data Analyst: I combine **Financial Investment Analysis (BBA, FIA)** with hands-on data skills from my **Post Graduate Certification in Data Science & Business Analytics with GenAI from IIT Guwahati (Emeritus)**, scoring **99.29%**.
 
 I work across the full data workflow: analysis, dashboards, ML models and deployed apps, with a strong interest in **FinTech and business analytics**.
 
@@ -28,8 +29,6 @@ I work across the full data workflow: analysis, dashboards, ML models and deploy
 - 🎯 Next goal: **Data Scientist**
 - 🎥 YouTube: [Data with Kanak](https://www.youtube.com/@datawithkanak)
 - 🌐 Portfolio: [My Portfolio](https://kanak.itsfolio.tech)
-
-<br clear="right"/>
 
 ---
 
@@ -173,7 +172,3 @@ I work across the full data workflow: analysis, dashboards, ML models and deploy
   <em>"Data becomes meaningful when it tells a story that leads to better decisions."</em><br><br>
   <strong>Crafted with ♥ by Kanak Baghel</strong>
 </div>
-
-
-
-----------------------
