@@ -28,7 +28,6 @@ I work across the full data workflow: analysis, dashboards, ML models and deploy
 - 🚀 **Deployment:** Streamlit and Flask apps
 - 🎯 Next goal: **Data Scientist**
 - 🎥 YouTube: [Data with Kanak](https://www.youtube.com/@datawithkanak)
-- 🌐 Portfolio: [My Portfolio](https://kanak.itsfolio.tech)
 
 ---
 
