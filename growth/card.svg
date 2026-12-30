@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="Segoe UI,Arial" text-anchor="middle">
+<rect width="760" height="300" rx="16" fill="#0f172a"/>
+<text x="380" y="34" fill="#e2e8f0" font-size="18" font-weight="bold">Growth Journey</text>
+<text x="95" y="88" fill="#5eead4" font-size="34" font-weight="bold">34</text>
+<text x="95" y="108" fill="#94a3b8" font-size="12">projects</text>
+<text x="285" y="88" fill="#5eead4" font-size="34" font-weight="bold">14</text>
+<text x="285" y="108" fill="#94a3b8" font-size="12">skills tried</text>
+<text x="475" y="88" fill="#5eead4" font-size="34" font-weight="bold">8</text>
+<text x="475" y="108" fill="#94a3b8" font-size="12">certificates</text>
+<text x="665" y="88" fill="#5eead4" font-size="34" font-weight="bold">193</text>
+<text x="665" y="108" fill="#94a3b8" font-size="12">active days</text>
+<polyline fill="none" stroke="#a78bfa" stroke-width="3" points="45,200 106,249 167,247 228,225 289,250 350,245 411,232 472,150 533,212 594,240 655,248 716,181"/>
+<circle cx="45" cy="200" r="5" fill="#5eead4"/>
+<text x="45" y="190" fill="#e2e8f0" font-size="10">122</text>
+<text x="45" y="276" fill="#94a3b8" font-size="11">Jan</text>
+<circle cx="106" cy="249" r="5" fill="#5eead4"/>
+<text x="106" y="239" fill="#e2e8f0" font-size="10">2</text>
+<text x="106" y="276" fill="#94a3b8" font-size="11">Feb</text>
+<circle cx="167" cy="247" r="5" fill="#5eead4"/>
+<text x="167" y="237" fill="#e2e8f0" font-size="10">7</text>
+<text x="167" y="276" fill="#94a3b8" font-size="11">Mar</text>
+<circle cx="228" cy="225" r="5" fill="#5eead4"/>
+<text x="228" y="215" fill="#e2e8f0" font-size="10">62</text>
+<text x="228" y="276" fill="#94a3b8" font-size="11">Apr</text>
+<circle cx="289" cy="250" r="5" fill="#5eead4"/>
+<text x="289" y="240" fill="#e2e8f0" font-size="10">0</text>
+<text x="289" y="276" fill="#94a3b8" font-size="11">May</text>
+<circle cx="350" cy="245" r="5" fill="#5eead4"/>
+<text x="350" y="235" fill="#e2e8f0" font-size="10">12</text>
+<text x="350" y="276" fill="#94a3b8" font-size="11">Jun</text>
+<circle cx="411" cy="232" r="5" fill="#5eead4"/>
+<text x="411" y="222" fill="#e2e8f0" font-size="10">44</text>
+<text x="411" y="276" fill="#94a3b8" font-size="11">Jul</text>
+<circle cx="472" cy="150" r="5" fill="#5eead4"/>
+<text x="472" y="140" fill="#e2e8f0" font-size="10">245</text>
+<text x="472" y="276" fill="#94a3b8" font-size="11">Aug</text>
+<circle cx="533" cy="212" r="5" fill="#5eead4"/>
+<text x="533" y="202" fill="#e2e8f0" font-size="10">94</text>
+<text x="533" y="276" fill="#94a3b8" font-size="11">Sep</text>
+<circle cx="594" cy="240" r="5" fill="#5eead4"/>
+<text x="594" y="230" fill="#e2e8f0" font-size="10">24</text>
+<text x="594" y="276" fill="#94a3b8" font-size="11">Oct</text>
+<circle cx="655" cy="248" r="5" fill="#5eead4"/>
+<text x="655" y="238" fill="#e2e8f0" font-size="10">6</text>
+<text x="655" y="276" fill="#94a3b8" font-size="11">Nov</text>
+<circle cx="716" cy="181" r="5" fill="#5eead4"/>
+<text x="716" y="171" fill="#e2e8f0" font-size="10">169</text>
+<text x="716" y="276" fill="#94a3b8" font-size="11">Dec</text>
+</svg>
