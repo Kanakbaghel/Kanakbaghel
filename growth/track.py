@@ -183,7 +183,7 @@ def skill_growth():
     if not skills:
         return ""
     quarter = lambda d: d.year * 4 + (d.month - 1) // 3
-    quarters = list(range(quarter(skills[0][0]), quarter(NOW) + 1))
+    quarters = list(range(2025 * 4, quarter(NOW) + 1))
     areas = list(AREAS) + sorted({a for _, _, a in skills} - set(AREAS))
     step = 784 / len(quarters)
     unit = 220 / len(skills)
@@ -203,9 +203,9 @@ def skill_growth():
         if n == 0 or q % 4 == 0:
             p.append(text(round(x + step / 2), 354, q // 4, 11, anchor="middle"))
     y = 392
-    for year in sorted({d.year for d, _, _ in skills}, reverse=True):
-        new = [(name, area) for d, name, area in skills if d.year == year]
-        p.append(text(28, y, f"New in {year}", 13, ACCENT, 700))
+    for year in sorted({max(d.year, 2024) for d, _, _ in skills}, reverse=True):
+        new = [(name, area) for d, name, area in skills if max(d.year, 2024) == year]
+        p.append(text(28, y, f"New in {year}" if year >= 2025 else "Before 2025", 13, ACCENT, 700))
         for n, (name, area) in enumerate(new):
             cx, cy = 140 + (n % 3) * 232, y + (n // 3) * 22
             p += [rect(cx, cy - 8, 8, 8, AREAS.get(area, MUTED), 4), text(cx + 15, cy, name, 12)]
