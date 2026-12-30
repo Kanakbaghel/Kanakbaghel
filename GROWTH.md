@@ -4,6 +4,8 @@
 
 <img src="growth/img/overview.svg" width="840" alt="overview">
 
+<img src="growth/img/growth.svg" width="840" alt="growth">
+
 <details open>
 <summary><h2>2026</h2></summary>
 
