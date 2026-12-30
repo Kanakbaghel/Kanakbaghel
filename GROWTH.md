@@ -1,6 +1,6 @@
 # My Growth Journey
 
-<sub>Last updated 30 Dec 2026 · Click a year, then a month, then a date.</sub>
+<sub>Last updated 31 Dec 2026 · Click a year, then a month, then a date.</sub>
 
 <img src="growth/img/overview.svg" width="840" alt="overview">
 
@@ -21,8 +21,8 @@
 <summary>30 Dec, Wed (3)</summary>
 <ul>
 <li><b>Learned</b> Updated portfolio and resume · Vercel deployment</li>
-<li><b>Commit</b> <code>The-Portfolio</code> <a href="https://github.com/Kanakbaghel/The-Portfolio/commit/b3bf6cf2c3463af1e5e8b4168bf3293cd6d1e3e4">Clean up resume links</a></li>
 <li><b>Commit</b> <code>The-Portfolio</code> <a href="https://github.com/Kanakbaghel/The-Portfolio/commit/f8d24240ed1dab6cd67c8554cbf95258259d13c0">Update resume</a></li>
+<li><b>Commit</b> <code>The-Portfolio</code> <a href="https://github.com/Kanakbaghel/The-Portfolio/commit/b3bf6cf2c3463af1e5e8b4168bf3293cd6d1e3e4">Clean up resume links</a></li>
 </ul>
 </details>
 <details>
