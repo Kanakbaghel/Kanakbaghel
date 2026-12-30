@@ -175,6 +175,43 @@ def overview(items, per_day):
         p += [rect(x, y - 9, 8, 8, ACCENT, 4), text(x + 16, y, lang), text(x + 240, y, datetime.strptime(d, "%Y-%m-%d").strftime("%b %Y"), 11, MUTED, anchor="end")]
     return save("overview", 196 + 26 * ((len(first) + 2) // 3), p)
 
+AREAS = {"Business": "#f59e0b", "Data": "#2dd4bf", "ML and AI": "#a78bfa", "Building": "#60a5fa"}
+
+def skill_growth():
+    """Cumulative skills per quarter, from growth/skills.csv."""
+    skills = sorted((read_date(r["date"]), r["skill"], r["area"]) for r in rows("growth/skills.csv") if read_date(r.get("date", "")))
+    if not skills:
+        return ""
+    quarter = lambda d: d.year * 4 + (d.month - 1) // 3
+    quarters = list(range(quarter(skills[0][0]), quarter(NOW) + 1))
+    areas = list(AREAS) + sorted({a for _, _, a in skills} - set(AREAS))
+    step = 784 / len(quarters)
+    unit = 220 / len(skills)
+    p = [text(28, 36, "My growth: skills I have added over time", 18, weight=600),
+         text(28, 56, f"{len(skills)} skills so far · each column is everything I knew by that quarter", 11, MUTED)]
+    for n, area in enumerate(areas):
+        p += [rect(28 + n * 130, 72, 10, 10, AREAS.get(area, MUTED)), text(44 + n * 130, 81, area, 11)]
+    for n, q in enumerate(quarters):
+        x, y = 28 + n * step, 320
+        for area in areas:
+            h = unit * sum(1 for d, _, a in skills if a == area and quarter(d) <= q)
+            y -= h
+            p.append(rect(round(x + 3, 1), round(y, 1), round(step - 6, 1), round(h, 1), AREAS.get(area, MUTED), 0))
+        total = sum(quarter(d) <= q for d, _, _ in skills)
+        p.append(text(round(x + step / 2), round(y) - 6, total, 11, weight=600, anchor="middle"))
+        p.append(text(round(x + step / 2), 338, f"Q{q % 4 + 1}", 10, MUTED, anchor="middle"))
+        if n == 0 or q % 4 == 0:
+            p.append(text(round(x + step / 2), 354, q // 4, 11, anchor="middle"))
+    y = 392
+    for year in sorted({d.year for d, _, _ in skills}, reverse=True):
+        new = [(name, area) for d, name, area in skills if d.year == year]
+        p.append(text(28, y, f"New in {year}", 13, ACCENT, 700))
+        for n, (name, area) in enumerate(new):
+            cx, cy = 140 + (n % 3) * 232, y + (n // 3) * 22
+            p += [rect(cx, cy - 8, 8, 8, AREAS.get(area, MUTED), 4), text(cx + 15, cy, name, 12)]
+        y += 22 * ((len(new) + 2) // 3) + 16
+    return save("growth", y, p)
+
 def year_chart(year, mine, per_day, top):
     p = [text(28, 34, f"{year} at a glance", 15, weight=600)]
     start = date(year, 1, 1)
@@ -235,7 +272,7 @@ def build(items):
     for i in dated:
         by_day[i["d"]].append(i)
     out = ["# My Growth Journey", "", f"<sub>Last updated {NOW:%d %b %Y} · Click a year, then a month, then a date.</sub>", "",
-           overview(items, per_day), ""]
+           overview(items, per_day), "", skill_growth(), ""]
     years = sorted({int(d[:4]) for d in per_day}, reverse=True)
     for year in years:
         mine = [i for i in dated if i["d"].startswith(str(year))]
