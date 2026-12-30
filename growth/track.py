@@ -1,7 +1,7 @@
 """Builds GROWTH.md and growth/card.svg from GitHub, Kaggle and two CSV files."""
-import base64, calendar, csv, json, os, time, urllib.request
+import base64, csv, json, os, time, urllib.error, urllib.request
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 
 USER = os.getenv("GH_USER", "Kanakbaghel")
@@ -152,24 +152,45 @@ def build(repos, days, work, kag):
                 f'<text x="{x}" y="276" fill="#94a3b8" font-size="11">{datetime.strptime(m, "%Y-%m"):%b}</text>']
     return "\n".join(out) + "\n", "\n".join(svg + ["</svg>"])
 
+def search(url, headers):
+    """One search request; waits and retries when GitHub rate-limits it."""
+    for attempt in range(6):
+        time.sleep(2.5)
+        try:
+            return fetch(url, headers)
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429):
+                raise
+            reset = int(e.headers.get("x-ratelimit-reset") or 0) - time.time()
+            wait = int(e.headers.get("retry-after") or 0) or (reset if e.headers.get("x-ratelimit-remaining") == "0" else 60 * (attempt + 1))
+            print(f"Rate limited, waiting {max(wait, 5):.0f}s: {e.read()[:200]}", flush=True)
+            time.sleep(max(wait, 5) + 2)
+    raise RuntimeError("GitHub search stayed rate limited")
+
 def commit_log():
     """Every public commit authored by USER, including ones in other people's repos."""
-    found, y, m = [], 2022, 1
     headers = {"Authorization": "bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json", "User-Agent": "growth-tracker"}
-    while (y, m) <= (NOW.year, NOW.month):
+    found = {}
+
+    def collect(start, end):
         for page in range(1, 11):
-            url = (f"https://api.github.com/search/commits?q=author:{USER}+author-date:{y}-{m:02d}-01..{y}-{m:02d}-{calendar.monthrange(y, m)[1]}"
-                   f"&per_page=100&page={page}")
-            time.sleep(2.2)  # search API allows about 30 requests a minute
-            items = fetch(url, headers)["items"]
-            for c in items:
+            data = search(f"https://api.github.com/search/commits?q=author:{USER}+author-date:{start}..{end}&per_page=100&page={page}", headers)
+            if page == 1 and data["total_count"] > 1000 and start < end:  # search returns at most 1000: split the range
+                mid = start + (end - start) // 2
+                collect(start, mid)
+                collect(mid + timedelta(days=1), end)
+                return
+            for c in data["items"]:
                 repo = c["repository"]["full_name"]
                 if repo.lower() != f"{USER}/{USER}".lower():
-                    found.append((ist_date(c["commit"]["author"]["date"]), "commit", repo, c["commit"]["message"].split("\n")[0][:120], c["html_url"]))
-            if len(items) < 100:
-                break
-        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-    return list({f[4].rsplit("/", 1)[-1]: f for f in found}.values())
+                    found[c["sha"]] = (ist_date(c["commit"]["author"]["date"]), "commit", repo,
+                                       c["commit"]["message"].split("\n")[0][:120], c["html_url"])
+            if len(data["items"]) < 100:
+                return
+
+    for y in range(2022, NOW.year + 1):
+        collect(date(y, 1, 1), date(y, 12, 31))
+    return list(found.values())
 
 def pull_requests():
     out, cursor = [], None
