@@ -1,6 +1,6 @@
-"""Builds GROWTH.md and growth/card.svg from GitHub, Kaggle and two CSV files."""
-import base64, csv, json, os, time, urllib.error, urllib.request
-from collections import defaultdict
+"""Builds GROWTH.md and its charts (growth/img/*.svg) from GitHub, Kaggle and two CSV files."""
+import base64, calendar, csv, glob, json, os, time, urllib.error, urllib.request
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 
@@ -23,33 +23,15 @@ def gql(query, **v):
 def ist_date(stamp):
     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(IST).date()
 
-def github():
+def repositories():
     repos, cursor = [], None
     while True:
         page = gql("""query($u:String!,$c:String){user(login:$u){repositories(first:100,after:$c,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){
-          pageInfo{hasNextPage endCursor} nodes{name url createdAt languages(first:8){nodes{name}} repositoryTopics(first:10){nodes{topic{name}}}}}}}""",
-                   u=USER, c=cursor)["repositories"]
+          pageInfo{hasNextPage endCursor} nodes{name url createdAt languages(first:8){nodes{name}}}}}}""", u=USER, c=cursor)["repositories"]
         repos += page["nodes"]
         if not page["pageInfo"]["hasNextPage"]:
-            break
+            return repos
         cursor = page["pageInfo"]["endCursor"]
-    joined = int(gql("query($u:String!){user(login:$u){createdAt}}", u=USER)["createdAt"][:4])
-    days, work = {}, defaultdict(lambda: defaultdict(int))  # work[date][repo] = commits
-    for y in range(joined, NOW.year + 1):
-        c = gql("""query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){contributionsCollection(from:$f,to:$t){
-          contributionCalendar{weeks{contributionDays{date contributionCount}}}
-          commitContributionsByRepository(maxRepositories:100){repository{name isPrivate} contributions(first:100){nodes{occurredAt commitCount}}}}}}""",
-                u=USER, f=f"{y}-01-01T00:00:00Z", t=f"{y}-12-31T23:59:59Z")["contributionsCollection"]
-        for w in c["contributionCalendar"]["weeks"]:
-            for d in w["contributionDays"]:
-                if d["contributionCount"]:
-                    days[d["date"]] = d["contributionCount"]
-        for r in c["commitContributionsByRepository"]:
-            if r["repository"]["isPrivate"]:
-                continue
-            for n in r["contributions"]["nodes"]:
-                work[n["occurredAt"][:10]][r["repository"]["name"]] += n["commitCount"]
-    return repos, days, work
 
 def kaggle():
     user, key = os.getenv("KAGGLE_USERNAME"), os.getenv("KAGGLE_KEY")
@@ -79,78 +61,6 @@ def rows(path):
         return []
     with open(path, encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
-
-def md(text):
-    return escape(str(text), quote=False).replace("|", "/").replace("[", "(").replace("]", ")")
-
-def build(repos, days, work, kag):
-    events, seen, undated = [], set(), []  # events: (date, icon, text, type)
-    for r in sorted(repos, key=lambda r: r["createdAt"]):
-        d = ist_date(r["createdAt"])
-        events.append((d, "🚀", f"New project: [{md(r['name'])}]({r['url']})", "project"))
-        skills = [l["name"] for l in r["languages"]["nodes"]] + [t["topic"]["name"] for t in r["repositoryTopics"]["nodes"]]
-        for s in skills:
-            if s.lower() not in seen:
-                seen.add(s.lower())
-                events.append((d, "🌱", f"First time on GitHub: **{md(s)}**", "skill"))
-    for c in rows("growth/certifications.csv"):
-        name = md(c.get("Name", ""))
-        d = read_date(c.get("Finished On") or c.get("Started On") or "")
-        if d:
-            events.append((d, "🏅", f"Certificate: {name} ({md(c.get('Authority', ''))})", "cert"))
-        elif name:
-            undated.append(name)
-    for c in rows("growth/learning-log.csv"):
-        d = read_date(c.get("date", ""))
-        if d:
-            skill = f" · skill: **{md(c['skill'])}**" if c.get("skill") else ""
-            events.append((d, "📝", md(c.get("title", "")) + skill, "log"))
-    events += [(d, "📊", f"{kind}: {md(t)}", "kaggle") for d, kind, t in kag]
-
-    months = defaultdict(list)
-    for e in events:
-        months[e[0].strftime("%Y-%m")].append(e)
-    active = defaultdict(int)
-    for d, n in days.items():
-        active[d[:7]] += n
-    out = ["# 🌱 My Growth Journey", "", f"Last updated: {NOW:%d %b %Y}", "", "![Growth card](growth/card.svg)", "",
-           "## Year by year", "", "| Year | Projects | New skills | Certificates | Contributions | Active days |", "|---|---|---|---|---|---|"]
-    years = sorted({k[:4] for k in list(months) + list(active)}, reverse=True)
-    count = lambda y, t: sum(1 for e in events if str(e[0].year) == y and e[3] == t)
-    for y in years:
-        out.append(f"| {y} | {count(y, 'project')} | {count(y, 'skill')} | {count(y, 'cert')} | "
-                   f"{sum(n for d, n in days.items() if d[:4] == y)} | {sum(1 for d in days if d[:4] == y)} |")
-    last12 = [f"{(NOW.year * 12 + NOW.month - 1 - i) // 12}-{(NOW.month - 1 - i) % 12 + 1:02d}" for i in range(11, -1, -1)]
-    labels = ", ".join(f'"{datetime.strptime(m, "%Y-%m"):%b %y}"' for m in last12)
-    out += ["", "## Last 12 months", "", "```mermaid", "xychart-beta", '  title "Contributions per month"',
-            f"  x-axis [{labels}]", '  y-axis "Contributions"', f"  bar [{', '.join(str(active[m]) for m in last12)}]", "```",
-            "", "## Month by month"]
-    for m in sorted(set(months) | {d[:7] for d in days}, reverse=True):
-        out += ["", f"### {datetime.strptime(m, '%Y-%m'):%B %Y}", ""]
-        out += [f"- {icon} **{d:%d %b}** · {text}" for d, icon, text, _ in sorted(months[m], key=lambda e: e[0])]
-        daily = sorted(d for d in set(days) | set(work) if d[:7] == m)
-        if daily:
-            out += ["", f"<details><summary>Day by day ({active[m]} contributions)</summary>", ""]
-            for d in daily:
-                what = ", ".join(f"{md(r)} ({n})" for r, n in sorted(work.get(d, {}).items())) or "other activity"
-                out.append(f"- **{datetime.strptime(d, '%Y-%m-%d'):%d %b}**: {what}")
-            out += ["", "</details>"]
-    if undated:
-        out += ["", "## Certificates without a date", ""] + [f"- {n}" for n in undated]
-
-    stats = [(len(repos), "projects"), (len(seen), "skills tried"), (sum(e[3] == "cert" for e in events) + len(undated), "certificates"), (len(days), "active days")]
-    top = max([active[m] for m in last12] + [1])
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="Segoe UI,Arial" text-anchor="middle">',
-           '<rect width="760" height="300" rx="16" fill="#0f172a"/>', '<text x="380" y="34" fill="#e2e8f0" font-size="18" font-weight="bold">Growth Journey</text>']
-    for i, (v, label) in enumerate(stats):
-        x = 95 + i * 190
-        svg += [f'<text x="{x}" y="88" fill="#5eead4" font-size="34" font-weight="bold">{v}</text>', f'<text x="{x}" y="108" fill="#94a3b8" font-size="12">{escape(label)}</text>']
-    pts = [(45 + i * 61, 250 - round(active[m] / top * 100)) for i, m in enumerate(last12)]
-    svg.append(f'<polyline fill="none" stroke="#a78bfa" stroke-width="3" points="{" ".join(f"{x},{y}" for x, y in pts)}"/>')
-    for (x, y), m in zip(pts, last12):
-        svg += [f'<circle cx="{x}" cy="{y}" r="5" fill="#5eead4"/>', f'<text x="{x}" y="{y - 10}" fill="#e2e8f0" font-size="10">{active[m]}</text>',
-                f'<text x="{x}" y="276" fill="#94a3b8" font-size="11">{datetime.strptime(m, "%Y-%m"):%b}</text>']
-    return "\n".join(out) + "\n", "\n".join(svg + ["</svg>"])
 
 def search(url, headers):
     """One search request; waits and retries when GitHub rate-limits it."""
@@ -203,31 +113,154 @@ def pull_requests():
             return out
         cursor = page["pageInfo"]["endCursor"]
 
-def dataset(repos, commits, kag):
-    items = [{"d": str(d), "t": t, "r": r, "x": x, "u": u} for d, t, r, x, u in commits]
-    for r in repos:
-        d = str(ist_date(r["createdAt"]))
-        langs = ", ".join(l["name"] for l in r["languages"]["nodes"])
-        items.append({"d": d, "t": "project", "x": r["name"] + (f" ({langs})" if langs else ""), "u": r["url"]})
+def collect():
+    items = [{"d": str(d), "t": t, "r": r, "x": x, "u": u} for d, t, r, x, u in commit_log() + pull_requests()]
+    for r in repositories():
+        items.append({"d": str(ist_date(r["createdAt"])), "t": "project", "x": r["name"], "u": r["url"],
+                      "l": [l["name"] for l in r["languages"]["nodes"]]})
     for c in rows("growth/certifications.csv"):
         d = read_date(c.get("Finished On") or c.get("Started On") or "")
-        if d:
-            items.append({"d": str(d), "t": "cert", "x": f"{c['Name']} ({c.get('Authority', '')})", "u": c.get("Url", "")})
+        items.append({"d": str(d) if d else "", "t": "cert", "x": f"{c['Name']} ({c.get('Authority', '')})", "u": c.get("Url", "")})
     for c in rows("growth/learning-log.csv"):
         d = read_date(c.get("date", ""))
         if d:
-            items.append({"d": str(d), "t": "log", "x": c.get("title", "") + (f" · skill: {c['skill']}" if c.get("skill") else "")})
-    items += [{"d": str(d), "t": "kaggle", "x": f"{kind}: {t}"} for d, kind, t in kag]
-    return {"updated": f"{NOW:%d %b %Y}", "items": sorted(items, key=lambda i: i["d"])}
+            items.append({"d": str(d), "t": "log", "x": c.get("title", "") + (f" · {c['skill']}" if c.get("skill") else "")})
+    items += [{"d": str(d), "t": "kaggle", "x": f"{kind}: {t}"} for d, kind, t in kaggle()]
+    return items
+
+BG, PANEL, LINE, TEXT, MUTED, ACCENT = "#0d1117", "#161b22", "#30363d", "#e6edf3", "#8b949e", "#2dd4bf"
+SHADES = [PANEL, "#134e4a", "#0f766e", "#14b8a6", "#5eead4"]
+MONTHS = [calendar.month_abbr[m] for m in range(1, 13)]
+KIND = {"commit": "Commit", "pr": "Pull request", "project": "New project", "cert": "Certificate", "log": "Learned", "kaggle": "Kaggle"}
+
+def text(x, y, value, size=12, fill=TEXT, weight=400, anchor="start"):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>'
+
+def rect(x, y, w, h, fill, r=3):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>'
+
+def save(name, height, parts):
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" font-family="Segoe UI,Helvetica,Arial,sans-serif">',
+           f'<rect x=".5" y=".5" width="839" height="{height - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'] + parts + ["</svg>"]
+    open(f"growth/img/{name}.svg", "w", encoding="utf-8").write("\n".join(svg))
+    return f'<img src="growth/img/{name}.svg" width="840" alt="{name}">'
+
+def shade(n, top):
+    return SHADES[0] if not n else SHADES[min(4, 1 + int(3.99 * (n / top) ** .5))]
+
+def streak(days):
+    best = run = 0
+    last = None
+    for d in sorted(days):
+        day = date.fromisoformat(d)
+        run = run + 1 if last and day - last == timedelta(days=1) else 1
+        best, last = max(best, run), day
+    return best
+
+def overview(items, per_day):
+    stats = [(sum(i["t"] == "commit" for i in items), "Commits"), (sum(i["t"] == "project" for i in items), "Projects"),
+             (sum(i["t"] == "pr" for i in items), "Pull requests"), (sum(i["t"] == "cert" for i in items), "Certificates"),
+             (len(per_day), "Active days"), (streak(per_day), "Best streak (days)")]
+    p = [text(28, 38, "Growth overview", 18, weight=600)]
+    for n, (value, label) in enumerate(stats):
+        x = 28 + n * 132
+        p += [rect(x, 56, 122, 70, PANEL, 8), text(x + 14, 90, value, 26, ACCENT, 700), text(x + 14, 112, label, 11, MUTED)]
+    first = {}
+    for i in sorted((i for i in items if i["t"] == "project"), key=lambda i: i["d"]):
+        for lang in i.get("l", []):
+            first.setdefault(lang, i["d"])
+    p.append(text(28, 160, "When each skill first showed up on GitHub", 13, weight=600))
+    for n, (lang, d) in enumerate(sorted(first.items(), key=lambda kv: kv[1])):
+        x, y = 28 + (n % 3) * 265, 186 + (n // 3) * 26
+        p += [rect(x, y - 9, 8, 8, ACCENT, 4), text(x + 16, y, lang), text(x + 240, y, datetime.strptime(d, "%Y-%m-%d").strftime("%b %Y"), 11, MUTED, anchor="end")]
+    return save("overview", 196 + 26 * ((len(first) + 2) // 3), p)
+
+def year_chart(year, mine, per_day, top):
+    p = [text(28, 34, f"{year} at a glance", 15, weight=600)]
+    start = date(year, 1, 1)
+    offset = start.weekday()
+    for n in range((date(year + 1, 1, 1) - start).days):
+        d = start + timedelta(days=n)
+        week, wd = divmod(n + offset, 7)
+        p.append(rect(36 + week * 14.5, 66 + wd * 14.5, 11.5, 11.5, shade(per_day.get(str(d), 0), top), 2))
+        if d.day == 1:
+            p.append(text(36 + week * 14.5, 58, MONTHS[d.month - 1], 10, MUTED))
+    months = [sum(n for d, n in per_day.items() if d.startswith(f"{year}-{m:02d}")) for m in range(1, 13)]
+    p.append(text(28, 200, "Activity by month", 13, weight=600))
+    for m, n in enumerate(months):
+        x, h = 36 + m * 34, round(90 * n / max(months + [1]))
+        p += [rect(x, 310 - h, 22, max(h, 1), ACCENT if n else LINE), text(x + 11, 326, MONTHS[m], 10, MUTED, anchor="middle"),
+              text(x + 11, 304 - h, n or "", 10, anchor="middle")]
+    p.append(text(480, 200, "Where the work went", 13, weight=600))
+    repos = Counter(i["r"].split("/")[-1] for i in mine if i["t"] in ("commit", "pr")).most_common(5)
+    for n, (name, count) in enumerate(repos):
+        y = 224 + n * 22
+        p += [text(480, y, name[:24], 11), rect(650, y - 9, round(130 * count / repos[0][1]), 10, "#0f766e"), text(812, y, count, 11, MUTED, anchor="end")]
+    return save(f"year-{year}", 344, p)
+
+def month_chart(year, month, per_day, top):
+    p = [text(28, 34, f"{calendar.month_name[month]} {year}", 15, weight=600)]
+    p += [text(28 + n * 113 + 53, 58, name, 11, MUTED, anchor="middle") for n, name in enumerate(calendar.day_abbr)]
+    weeks = calendar.monthcalendar(year, month)
+    for w, week in enumerate(weeks):
+        for wd, day in enumerate(week):
+            if not day:
+                continue
+            x, y, n = 28 + wd * 113, 68 + w * 46, per_day.get(f"{year}-{month:02d}-{day:02d}", 0)
+            colour = shade(n, top)
+            ink = BG if colour in SHADES[3:] else TEXT
+            p += [rect(x, y, 107, 40, colour, 6), text(x + 10, y + 17, day, 11, ink)]
+            if n:
+                p.append(text(x + 97, y + 31, n, 15, ink, 700, "end"))
+    return save(f"month-{year}-{month:02d}", 80 + 46 * len(weeks), p)
+
+def line(i):
+    label = md(i["x"])
+    if i.get("u"):
+        label = f'<a href="{escape(i["u"])}">{label}</a>'
+    repo = f'<code>{md(i["r"].split("/")[-1])}</code> ' if i.get("r") else ""
+    return f'<li><b>{KIND[i["t"]]}</b> {repo}{label}</li>'
+
+def md(value):
+    return escape(str(value), quote=False).replace("|", "&#124;").replace("[", "&#91;").replace("*", "&#42;").replace("`", "'")
+
+def build(items):
+    os.makedirs("growth/img", exist_ok=True)
+    for old in glob.glob("growth/img/*.svg"):
+        os.remove(old)
+    dated = [i for i in items if i["d"]]
+    per_day = Counter(i["d"] for i in dated)
+    top = sorted(per_day.values())[int(len(per_day) * .95)] if per_day else 1
+    by_day = defaultdict(list)
+    for i in dated:
+        by_day[i["d"]].append(i)
+    out = ["# My Growth Journey", "", f"<sub>Last updated {NOW:%d %b %Y} · Click a year, then a month, then a date.</sub>", "",
+           overview(items, per_day), ""]
+    years = sorted({int(d[:4]) for d in per_day}, reverse=True)
+    for year in years:
+        mine = [i for i in dated if i["d"].startswith(str(year))]
+        out += [f"<details{' open' if year == years[0] else ''}>", f"<summary><h2>{year}</h2></summary>", "",
+                year_chart(year, mine, per_day, top), ""]
+        for month in range(12, 0, -1):
+            key = f"{year}-{month:02d}"
+            days = sorted((d for d in by_day if d.startswith(key)), reverse=True)
+            if not days:
+                continue
+            out += ["<details>", f"<summary><b>{calendar.month_name[month]}</b> · {sum(per_day[d] for d in days)} entries on {len(days)} days</summary>", "",
+                    month_chart(year, month, per_day, top), "", "<blockquote>"]
+            for d in days:
+                entries = sorted(by_day[d], key=lambda i: i["t"] == "commit")
+                out += ["<details>", f"<summary>{date.fromisoformat(d):%d %b, %a} ({len(entries)})</summary>", "<ul>"]
+                out += [line(i) for i in entries[:20]]
+                if len(entries) > 20:
+                    out.append(f"<li>and {len(entries) - 20} more</li>")
+                out += ["</ul>", "</details>"]
+            out += ["</blockquote>", "", "</details>"]
+        out += ["", "</details>", ""]
+    undated = [i for i in items if not i["d"]]
+    if undated:
+        out += ["### Certificates without a date", "", "<ul>"] + [line(i) for i in undated] + ["</ul>"]
+    open("GROWTH.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
 
 if __name__ == "__main__":
-    repos, days, work = github()
-    kag = kaggle()
-    _, card = build(repos, days, work, kag)
-    data = dataset(repos, commit_log() + pull_requests(), kag)
-    json.dump(data, open("growth/data.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    open("growth/card.svg", "w", encoding="utf-8").write(card)
-    open("GROWTH.md", "w", encoding="utf-8").write(
-        f"# 🌱 My Growth Journey\n\nLast updated: {data['updated']}\n\n"
-        f"[![Growth card](growth/card.svg)](https://{USER.lower()}.github.io/{USER}/growth/)\n\n"
-        f"**[Open the interactive dashboard →](https://{USER.lower()}.github.io/{USER}/growth/)**\n")
+    build(collect())
