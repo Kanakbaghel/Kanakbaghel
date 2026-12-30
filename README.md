@@ -102,11 +102,13 @@ I work across the full data workflow: analysis, dashboards, ML models and deploy
 
 | Project | Description | Tech Stack |
 |---------|-------------|------------|
-| [**Sanyam**](https://github.com/Kanakbaghel/sanyam-app) | App to reduce screen addiction with verified tasks, daily quiz rounds and Hindi/English support | Firebase, Firestore |
+| [**Sanyam**](https://sanyam-learn.vercel.app) | App to reduce screen addiction with verified tasks, daily quiz rounds and Hindi/English support | Firebase, Firestore |
 | [**Noise Event Detection**](https://github.com/Kanakbaghel/Vaani-Noise_Event_Detection) | IndoML 2026 Datathon, team lead: detects noise events in Indic speech | PyTorch, Librosa, CRNN |
 | [**Invoice Chaser**](https://github.com/Kanakbaghel/invoice-chaser) · [Live](https://invoice-chaser-1.onrender.com) | AI agent that chases unpaid invoices (AWS hackathon team project) | Strands Agents, Bedrock, Flask |
 | [**IsoTherm**](https://github.com/Digvijay010606/IsoTherm) · [Live](https://iso-therm.vercel.app) | Heat-risk map of 9,900+ zones in Houston (team project) | FortyGuard API |
 | [**FoodMatrix**](https://github.com/Kanakbaghel/FoodMatrix_Datathon) | Cereal trade dependency across countries, 2005–2024 | XGBoost, Plotly |
+| [**E-Commerce Shipping Analytics**](https://github.com/Kanakbaghel/Data_Science_Project) | Late delivery prediction on 10,999 shipping records | Python, Pandas, scikit-learn |
+| [**Supply Chain Optimization**](https://github.com/Kanakbaghel/Optimization_Model) | Profit maximization across 100 SKUs with linear programming | PuLP, SciPy |
 
 </div>
 
@@ -146,8 +148,11 @@ I work across the full data workflow: analysis, dashboards, ML models and deploy
 <a href="https://www.linkedin.com/in/kanakbaghel">
   <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
 </a>
-<a href="https://kanak.itsfolio.tech">
+<a href="https://the-portfolio-weld.vercel.app/">
   <img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white"/>
+</a>
+<a href="https://the-portfolio-weld.vercel.app/Kanak_Baghel_Resume.pdf">
+  <img src="https://img.shields.io/badge/Resume-1F3A5F?style=for-the-badge"/>
 </a>
 <a href="https://www.youtube.com/@datawithkanak">
   <img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/>
