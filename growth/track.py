@@ -1,5 +1,5 @@
 """Builds GROWTH.md and growth/card.svg from GitHub, Kaggle and two CSV files."""
-import base64, csv, json, os, urllib.request
+import base64, calendar, csv, json, os, time, urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from html import escape
@@ -152,7 +152,61 @@ def build(repos, days, work, kag):
                 f'<text x="{x}" y="276" fill="#94a3b8" font-size="11">{datetime.strptime(m, "%Y-%m"):%b}</text>']
     return "\n".join(out) + "\n", "\n".join(svg + ["</svg>"])
 
+def commit_log():
+    """Every public commit authored by USER, including ones in other people's repos."""
+    found, y, m = [], 2022, 1
+    headers = {"Authorization": "bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json", "User-Agent": "growth-tracker"}
+    while (y, m) <= (NOW.year, NOW.month):
+        for page in range(1, 11):
+            url = (f"https://api.github.com/search/commits?q=author:{USER}+author-date:{y}-{m:02d}-01..{y}-{m:02d}-{calendar.monthrange(y, m)[1]}"
+                   f"&per_page=100&page={page}")
+            time.sleep(2.2)  # search API allows about 30 requests a minute
+            items = fetch(url, headers)["items"]
+            for c in items:
+                repo = c["repository"]["full_name"]
+                if repo.lower() != f"{USER}/{USER}".lower():
+                    found.append((ist_date(c["commit"]["author"]["date"]), "commit", repo, c["commit"]["message"].split("\n")[0][:120], c["html_url"]))
+            if len(items) < 100:
+                break
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return list({f[4].rsplit("/", 1)[-1]: f for f in found}.values())
+
+def pull_requests():
+    out, cursor = [], None
+    while True:
+        page = gql("""query($u:String!,$c:String){user(login:$u){pullRequests(first:100,after:$c){pageInfo{hasNextPage endCursor}
+          nodes{title url createdAt repository{nameWithOwner isPrivate}}}}}""", u=USER, c=cursor)["pullRequests"]
+        out += [(ist_date(p["createdAt"]), "pr", p["repository"]["nameWithOwner"], p["title"], p["url"])
+                for p in page["nodes"] if not p["repository"]["isPrivate"]]
+        if not page["pageInfo"]["hasNextPage"]:
+            return out
+        cursor = page["pageInfo"]["endCursor"]
+
+def dataset(repos, commits, kag):
+    items = [{"d": str(d), "t": t, "r": r, "x": x, "u": u} for d, t, r, x, u in commits]
+    for r in repos:
+        d = str(ist_date(r["createdAt"]))
+        langs = ", ".join(l["name"] for l in r["languages"]["nodes"])
+        items.append({"d": d, "t": "project", "x": r["name"] + (f" ({langs})" if langs else ""), "u": r["url"]})
+    for c in rows("growth/certifications.csv"):
+        d = read_date(c.get("Finished On") or c.get("Started On") or "")
+        if d:
+            items.append({"d": str(d), "t": "cert", "x": f"{c['Name']} ({c.get('Authority', '')})", "u": c.get("Url", "")})
+    for c in rows("growth/learning-log.csv"):
+        d = read_date(c.get("date", ""))
+        if d:
+            items.append({"d": str(d), "t": "log", "x": c.get("title", "") + (f" · skill: {c['skill']}" if c.get("skill") else "")})
+    items += [{"d": str(d), "t": "kaggle", "x": f"{kind}: {t}"} for d, kind, t in kag]
+    return {"updated": f"{NOW:%d %b %Y}", "items": sorted(items, key=lambda i: i["d"])}
+
 if __name__ == "__main__":
-    page, card = build(*github(), kaggle())
-    open("GROWTH.md", "w", encoding="utf-8").write(page)
+    repos, days, work = github()
+    kag = kaggle()
+    _, card = build(repos, days, work, kag)
+    data = dataset(repos, commit_log() + pull_requests(), kag)
+    json.dump(data, open("growth/data.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     open("growth/card.svg", "w", encoding="utf-8").write(card)
+    open("GROWTH.md", "w", encoding="utf-8").write(
+        f"# 🌱 My Growth Journey\n\nLast updated: {data['updated']}\n\n"
+        f"[![Growth card](growth/card.svg)](https://{USER.lower()}.github.io/{USER}/growth/)\n\n"
+        f"**[Open the interactive dashboard →](https://{USER.lower()}.github.io/{USER}/growth/)**\n")
