@@ -1,6 +1,6 @@
 # My Growth Journey
 
-<sub>Last updated 31 Dec 2026 · Click a year, then a month, then a date.</sub>
+<sub>Last updated 01 Jan 2027 · Click a year, then a month, then a date.</sub>
 
 <img src="growth/img/overview.svg" width="840" alt="overview">
 
@@ -688,7 +688,7 @@
 
 </details>
 <details>
-<summary><b>January</b> · 121 entries on 20 days</summary>
+<summary><b>January</b> · 116 entries on 18 days</summary>
 
 <img src="growth/img/month-2026-01.svg" width="840" alt="month-2026-01">
 
@@ -897,21 +897,6 @@
 <li><b>Commit</b> <code>Capstone_Project</code> <a href="https://github.com/Kanakbaghel/Capstone_Project/commit/ff559e551952971edff188343a6a7f9f2fc23d26">Create xyz</a></li>
 <li><b>Commit</b> <code>Capstone_Project</code> <a href="https://github.com/Kanakbaghel/Capstone_Project/commit/471a79e3e2fb8278f39f0a050c9bf79ad9755a37">Add files via upload</a></li>
 <li><b>Commit</b> <code>Capstone_Project</code> <a href="https://github.com/Kanakbaghel/Capstone_Project/commit/929e24d459f14c2b739d39b5916e14cf86633275">Initial commit</a></li>
-</ul>
-</details>
-<details>
-<summary>03 Jan, Sat (1)</summary>
-<ul>
-<li><b>Commit</b> <code>My_Portfolio</code> <a href="https://github.com/Kanakbaghel/My_Portfolio/commit/b89fbe516f10db4873fe82f1572e3c6cfeb91496">Update</a></li>
-</ul>
-</details>
-<details>
-<summary>02 Jan, Fri (4)</summary>
-<ul>
-<li><b>New project</b> <a href="https://github.com/Kanakbaghel/My_Portfolio">My_Portfolio</a></li>
-<li><b>Commit</b> <code>My_Portfolio</code> <a href="https://github.com/Kanakbaghel/My_Portfolio/commit/21dae9698d53d82c68fda16cd044939734c655f0">Update Codes</a></li>
-<li><b>Commit</b> <code>My_Portfolio</code> <a href="https://github.com/Kanakbaghel/My_Portfolio/commit/24a18b678db3b1a67ce8118bf38b8512a47a18c3">Create .gitignore with standard exclusions</a></li>
-<li><b>Commit</b> <code>My_Portfolio</code> <a href="https://github.com/Kanakbaghel/My_Portfolio/commit/63acf9b644f2885d62a01fafde2537d20807154e">Initial commit</a></li>
 </ul>
 </details>
 </blockquote>
