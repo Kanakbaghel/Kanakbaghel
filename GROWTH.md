@@ -1,6 +1,6 @@
 # My Growth Journey
 
-<sub>Last updated 01 Jan 2027 · Click a year, then a month, then a date.</sub>
+<sub>Last updated 02 Jan 2027 · Click a year, then a month, then a date.</sub>
 
 <img src="growth/img/overview.svg" width="840" alt="overview">
 
@@ -29,13 +29,6 @@
 <summary>29 Dec, Tue (21)</summary>
 <ul>
 <li><b>New project</b> <a href="https://github.com/Kanakbaghel/The-Portfolio">The-Portfolio</a></li>
-<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/4e65b2a3fcbd6fd2de86fb983157cecfbf4fd06d">Add model evaluation and tuning notebook</a></li>
-<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/ec36340a0de37571039bbe3422671668af6777f9">Add deep learning notebooks with real datasets</a></li>
-<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/1a1a97c999168f15d9da9841ee2ef8b19dab4222">Add preprocessing and feature engineering notebook</a></li>
-<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/0a0dcfed29851203890952c0d51c7af6e0453cdd">Add ensemble learning notebook and complete ML module</a></li>
-<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/04a2f2788dda78fa1d5dc0c24f5bf74d3dcebd1f">Resolve open issues</a></li>
-<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/eb94c831a4ff636271f55c97c059b91c06603c47">Remove broken and outdated links</a></li>
-<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/afe39a2f5fff936e0e81bc99925bb67d79e636ba">Add regression notebook</a></li>
 <li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/9e24ee70194cd5565ddd7e16cc2f695b34b02fff">Add embeddings and vector database notebook</a></li>
 <li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/c806b667f051ede06d78faf3ca293e93ae09525c">Add LangChain agents notebook</a></li>
 <li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/681b897efac5bc34825e7c9ded3b8eeca973d29c">Add supply chain AI assistant notebook</a></li>
@@ -43,6 +36,13 @@
 <li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/8f2f0ccb894777ad734e0845b0e77c790de5db2f">Ignore vector cache files</a></li>
 <li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/68539e5f501423ec52bd18516e3d34ecd911b1ba">Add marketing insights generator notebook</a></li>
 <li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/66c0f62f74f6e8887455113efe1594e4b4e50e91">Add RAG document QA notebook</a></li>
+<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/4e65b2a3fcbd6fd2de86fb983157cecfbf4fd06d">Add model evaluation and tuning notebook</a></li>
+<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/ec36340a0de37571039bbe3422671668af6777f9">Add deep learning notebooks with real datasets</a></li>
+<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/1a1a97c999168f15d9da9841ee2ef8b19dab4222">Add preprocessing and feature engineering notebook</a></li>
+<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/0a0dcfed29851203890952c0d51c7af6e0453cdd">Add ensemble learning notebook and complete ML module</a></li>
+<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/04a2f2788dda78fa1d5dc0c24f5bf74d3dcebd1f">Resolve open issues</a></li>
+<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/eb94c831a4ff636271f55c97c059b91c06603c47">Remove broken and outdated links</a></li>
+<li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/afe39a2f5fff936e0e81bc99925bb67d79e636ba">Add regression notebook</a></li>
 <li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/975e412fe13da846ebbd8a3f9c08b05f2cdcc42e">Document datasets used in deep learning notebooks</a></li>
 <li><b>Commit</b> <code>The_Data_Science_Journey</code> <a href="https://github.com/Kanakbaghel/The_Data_Science_Journey/commit/a8fbc806c532715098a25e7f81f1f08784841ce1">Add prompt engineering and LLM API notebook</a></li>
 <li><b>Commit</b> <code>The-Portfolio</code> <a href="https://github.com/Kanakbaghel/The-Portfolio/commit/340569ca4a758f9148eec8edb8c4cf119925f72f">feat(portfolio): initialize data analytics and business analytics portfolio</a></li>
